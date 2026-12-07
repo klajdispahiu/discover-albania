@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about Discover Albania, read frequently asked travel planning questions, and contact our team." />
+  <title>About &amp; Contact | Discover Albania</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/planner.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="" width="36" height="36" />
+        <span>Discover Albania</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="page-hero">
+      <h1>About Discover Albania</h1>
+      <p>Discover Albania helps independent travelers explore coastal gems, UNESCO heritage towns, and Alpine trails while keeping full visibility over trip costs.</p>
+    </section>
+
+    <div class="about-grid">
+      <article class="card">
+        <h2>Our Mission</h2>
+        <p>Planning a multi-stop route between the Ionian Riviera, Berat, Gjirokastër, and the Accursed Mountains often requires juggling scattered blogs and currency spreadsheets. Our platform brings curated destination insights, transparent nightly accommodation estimates, and per-person activity pricing together in one interactive workspace.</p>
+        <p>Everything you save in your Favorites and Trip Planner persists automatically in your browser so you can refine your itinerary at your own pace.</p>
+      </article>
+
+      <!-- Native Accessible FAQ Accordion -->
+      <section class="card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How are accommodation and activity costs calculated?</summary>
+            <p>Accommodation is calculated by multiplying each destination's nightly rate by the total nights between your arrival and departure dates. Activity costs multiply each selected activity's per-person price by your number of travelers.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is my itinerary saved if I close or refresh the browser?</summary>
+            <p>Yes. Both your saved favorites and your active trip planner settings are stored locally in your browser's <code>localStorage</code> and reload automatically when you return.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What currency are prices displayed in?</summary>
+            <p>All destination estimates, activity fees, and budget targets are shown in Euros (€), which is widely accepted alongside the Albanian Lek (ALL) in major tourist hubs.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where can I read full regional travel guides?</summary>
+            <p>Visit our companion <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Discover Albania Travel Blog</a> for seasonal itineraries, transport tips, and cultural guides.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Validated Contact / Inquiry Form -->
+    <section class="card contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Send Us a Travel Inquiry</h2>
+      <p class="section-subtitle">Have a question about custom routes, seasonal access, or group planning? Drop us a message below.</p>
+
+      <div id="contact-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="e.g., Arben Hoxha" required />
+            <small id="contact-name-error" class="field-error" aria-live="polite"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" name="email" placeholder="e.g., arben@example.com" required />
+            <small id="contact-email-error" class="field-error" aria-live="polite"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-topic">Inquiry Topic</label>
+          <select id="contact-topic" name="topic">
+            <option value="itinerary">Custom Itinerary Advice</option>
+            <option value="budget">Budget &amp; Transport Estimates</option>
+            <option value="feedback">Website Feedback</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message <small>(minimum 20 characters)</small></label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your travel dates, preferred regions, or question..." required></textarea>
+          <small id="contact-message-error" class="field-error" aria-live="polite"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Discover Albania. Plan smarter across the Albanian Riviera &amp; Alps.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+</body>
+</html>
