@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover Albania — explore beaches, alpine peaks, and UNESCO historic towns, build your itinerary, and estimate your travel budget." />
+  <title>Discover Albania | Travel &amp; Itinerary Platform</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="" width="36" height="36" onerror="this.style.display='none'" />
+        <span>Discover Albania</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-banner" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Adriatic Riviera &amp; Accursed Mountains</span>
+        <h1 id="hero-title">Discover the Magic of Albania</h1>
+        <p>Compare 15+ handpicked destinations, save your favorites, and calculate your real-time accommodation, activity, and transport budget in one place.</p>
+        <div class="hero-actions">
+          <a href="explore.html" class="btn btn-primary">Start Exploring</a>
+          <a href="planner.html" class="btn btn-outline">Open Trip Planner</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Cards -->
+    <section class="home-section" aria-labelledby="categories-heading">
+      <div class="section-header">
+        <h2 id="categories-heading">Browse by Travel Style</h2>
+        <p>Jump straight into curated destinations across Albania</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="explore.html?category=Beaches" class="category-card">
+          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 11a6 6 0 0 0-12 0z" />
+            <path d="M12 11v8" />
+            <path d="M2 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0" />
+          </svg>
+          <div>
+            <span class="category-tag">Riviera</span>
+            <h3>Beaches</h3>
+          </div>
+        </a>
+
+        <a href="explore.html?category=Mountains" class="category-card">
+          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+          </svg>
+          <div>
+            <span class="category-tag">Alpine</span>
+            <h3>Mountains</h3>
+          </div>
+        </a>
+
+        <a href="explore.html?category=Historic%20Cities" class="category-card">
+          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+          </svg>
+          <div>
+            <span class="category-tag">UNESCO</span>
+            <h3>Historic Cities</h3>
+          </div>
+        </a>
+
+        <a href="explore.html?category=Adventure" class="category-card">
+          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+          </svg>
+          <div>
+            <span class="category-tag">Outdoors</span>
+            <h3>Adventure</h3>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Destinations (Populated by JS) -->
+    <section class="home-section" aria-labelledby="featured-heading">
+      <div class="section-header section-header-row">
+        <div>
+          <h2 id="featured-heading">Featured Destinations</h2>
+          <p>Top-rated stops to anchor your Albanian itinerary</p>
+        </div>
+        <a href="explore.html" class="btn btn-outline btn-sm">View All 15+ Destinations →</a>
+      </div>
+
+      <div id="featured-destinations-grid" class="destinations-grid"></div>
+    </section>
+
+    <!-- Promotional Travel Blog Banner -->
+    <section class="promo-banner" aria-labelledby="promo-heading">
+      <div class="promo-text">
+        <span class="badge">WordPress Travel Guides</span>
+        <h2 id="promo-heading">Need Local Tips Before You Go?</h2>
+        <p>Read our detailed seasonal packing lists, Valbona-to-Theth hiking guides, and Riviera road-trip routes on the Discover Albania Travel Blog.</p>
+      </div>
+      <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Read Travel Guides ↗
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Discover Albania. Plan smarter across the Albanian Riviera &amp; Alps.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/destinations-data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.getElementById("primary-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const isOpen = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      const grid = document.getElementById("featured-destinations-grid");
+      const list = Array.isArray(window.DESTINATIONS) ? window.DESTINATIONS : [];
+      const featured = list.filter((d) => d.featured).slice(0, 3);
+
+      if (featured.length === 0) {
+        grid.innerHTML = `<p class="card">No destinations loaded yet — make sure <code>js/destinations-data.js</code> is saved.</p>`;
+        return;
+      }
+
+      grid.innerHTML = featured
+        .map(
+          (dest) => `
+          <article class="card destination-card">
+            <div class="card-media">
+              <img src="${dest.coverImage}" alt="${dest.name} in ${dest.region}" loading="lazy" width="400" height="225" onerror="this.style.display='none'" />
+              <span class="badge card-badge">${dest.category}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>${dest.name}</h3>
+                <span class="rating" aria-label="Rating ${dest.rating} out of 5">★ ${dest.rating.toFixed(1)}</span>
+              </div>
+              <p class="card-region">${dest.region}</p>
+              <p class="card-desc">${dest.description}</p>
+            </div>
+            <div class="card-footer">
+              <span class="price">From <strong>€${dest.pricePerNight}</strong> / night</span>
+              <a href="destination.html?id=${encodeURIComponent(dest.id)}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>
