@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="View destination highlights, photo gallery, local activities, and estimated travel costs across Albania." />
+  <title>Destination Details | Discover Albania</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="" width="36" height="36" onerror="this.style.display='none'" />
+        <span>Discover Albania</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container destination-main">
+    <!-- Missing / Invalid ID Fallback State -->
+    <section id="destination-not-found" class="card empty-catalog-state" hidden>
+      <h1>Destination Not Found</h1>
+      <p>We couldn't find the destination you were looking for. Browse our full catalog to pick a stop.</p>
+      <a href="explore.html" class="btn btn-primary">Back to Explore</a>
+    </section>
+
+    <!-- Main Destination Details View -->
+    <div id="destination-detail-view">
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="explore.html">Explore</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-current">Destination</span>
+      </nav>
+
+      <!-- Title, Meta & Favorite Action -->
+      <section class="dest-hero-header" aria-labelledby="dest-title">
+        <div class="dest-title-group">
+          <div class="dest-meta-row">
+            <span id="dest-category" class="badge">Category</span>
+            <span id="dest-rating" class="rating">★ 4.9</span>
+          </div>
+          <h1 id="dest-title">Loading destination...</h1>
+          <p id="dest-region" class="dest-region-subtitle">Region, Albania</p>
+        </div>
+
+        <div class="dest-header-actions">
+          <button type="button" id="detail-fav-btn" class="btn btn-outline" aria-pressed="false">
+            ♡ Save to Favorites
+          </button>
+          <a href="explore.html" class="btn btn-outline">← All Destinations</a>
+        </div>
+      </section>
+
+      <!-- Interactive Photo Gallery -->
+      <section class="dest-gallery" aria-label="Destination photo gallery">
+        <div class="gallery-main" id="gallery-main-frame">
+          <img id="gallery-active-img" src="" alt="" width="1100" height="520" />
+          <span id="gallery-caption" class="gallery-caption">Photo 1 of 3</span>
+        </div>
+        <div id="gallery-thumbs" class="gallery-thumbs" role="group" aria-label="Select gallery photo"></div>
+      </section>
+
+      <!-- Two-Column Overview & Interactive Stop Configurator -->
+      <div class="dest-layout-grid">
+        <!-- Left Column: Description & Local Experiences -->
+        <article class="dest-overview-col">
+          <section class="card dest-about-card" aria-labelledby="about-dest-heading">
+            <h2 id="about-dest-heading">About This Destination</h2>
+            <p id="dest-description" class="dest-full-desc"></p>
+
+            <div class="dest-highlights-grid">
+              <div class="highlight-box">
+                <span class="highlight-label">Travel Style</span>
+                <strong id="highlight-category">—</strong>
+              </div>
+              <div class="highlight-box">
+                <span class="highlight-label">Avg. Stay Rate</span>
+                <strong id="highlight-rate">—</strong>
+              </div>
+              <div class="highlight-box">
+                <span class="highlight-label">Curated Activities</span>
+                <strong id="highlight-activities-count">—</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="card dest-activities-card" aria-labelledby="activities-heading">
+            <div class="activities-header">
+              <h2 id="activities-heading">Optional Activities &amp; Tours</h2>
+              <p>Select experiences below to include them in your stop cost estimate.</p>
+            </div>
+            <div id="activities-checklist" class="activity-list"></div>
+          </section>
+        </article>
+
+        <!-- Right Column: Live Stop Cost Estimator & Trip Planner CTA -->
+        <aside class="dest-sidebar-col" aria-labelledby="estimator-heading">
+          <div class="card estimator-card">
+            <div class="estimator-price-header">
+              <span class="price">From <strong id="sidebar-nightly-rate">€0</strong> / night</span>
+              <span class="badge">Instant Estimate</span>
+            </div>
+
+            <h2 id="estimator-heading">Customize Your Stop</h2>
+
+            <div class="estimator-inputs">
+              <div class="input-group">
+                <label for="est-nights">Nights</label>
+                <input type="number" id="est-nights" min="1" max="30" value="2" />
+              </div>
+              <div class="input-group">
+                <label for="est-travelers">Travelers</label>
+                <input type="number" id="est-travelers" min="1" max="20" value="2" />
+              </div>
+            </div>
+
+            <div class="cost-breakdown-box" aria-live="polite">
+              <div class="breakdown-row">
+                <span id="breakdown-stay-label">Accommodation (2 nights)</span>
+                <strong id="breakdown-stay-cost">€0</strong>
+              </div>
+              <div class="breakdown-row">
+                <span id="breakdown-act-label">Activities (0 selected)</span>
+                <strong id="breakdown-act-cost">€0</strong>
+              </div>
+              <div class="breakdown-total">
+                <span>Estimated Stop Total</span>
+                <strong id="breakdown-total-cost">€0</strong>
+              </div>
+            </div>
+
+            <a id="add-to-planner-btn" href="planner.html" class="btn btn-primary btn-block">
+              Add to Trip Planner →
+            </a>
+            <p class="estimator-note">Transfers and custom notes can be adjusted inside the Trip Planner.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Related Destinations -->
+      <section class="home-section" aria-labelledby="related-heading">
+        <div class="section-header section-header-row">
+          <div>
+            <h2 id="related-heading">More Destinations to Pair With This Stop</h2>
+            <p>Combine nearby regions or similar travel styles into one itinerary</p>
+          </div>
+          <a href="explore.html" class="btn btn-outline btn-sm">Explore All →</a>
+        </div>
+        <div id="related-destinations-grid" class="destinations-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Discover Albania. Plan smarter across the Albanian Riviera &amp; Alps.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/destinations-data.js"></script>
+  <script src="js/destination.js"></script>
+</body>
+</html>

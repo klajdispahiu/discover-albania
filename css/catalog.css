@@ -537,3 +537,375 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   8. Destination Details Page, Gallery & Cost Estimator
+   ========================================================= */
+.destination-main {
+  padding-top: 1.5rem;
+}
+
+#destination-detail-view[hidden] {
+  display: none;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.dest-hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.dest-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.dest-title-group h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.dest-region-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.dest-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.btn-outline.is-saved-btn {
+  border-color: #FECACA;
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* Interactive Photo Gallery */
+.dest-gallery {
+  margin-bottom: 2rem;
+}
+
+.gallery-main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(135deg, #0F4C5C 0%, #1F7A8C 55%, #2A9D8F 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.gallery-thumb-btn {
+  width: 120px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  background: linear-gradient(135deg, #0F4C5C 0%, #2A9D8F 100%);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.gallery-thumb-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+}
+
+.gallery-thumb-btn.is-selected {
+  opacity: 1;
+  border-color: var(--color-accent);
+}
+
+.gallery-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Two-Column Content & Sidebar Layout */
+.dest-layout-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.dest-overview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dest-about-card h2,
+.dest-activities-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.dest-full-desc {
+  font-size: 1rem;
+  color: var(--color-text);
+  margin-bottom: 1.35rem;
+}
+
+.dest-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.highlight-box {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.highlight-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.highlight-box strong {
+  font-size: 0.98rem;
+  color: var(--color-primary);
+}
+
+/* Activities Checklist */
+.activities-header {
+  margin-bottom: 1rem;
+}
+
+.activities-header p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.activity-item:hover {
+  border-color: var(--color-primary);
+}
+
+.activity-item.is-checked {
+  border-color: var(--color-primary);
+  background-color: #F0F9FF;
+}
+
+.activity-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.activity-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.activity-name {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.activity-price {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* Sticky Cost Estimator Sidebar */
+.estimator-card {
+  position: sticky;
+  top: 96px;
+}
+
+.estimator-price-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.estimator-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.estimator-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 0.3rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+}
+
+.cost-breakdown-box {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.55rem;
+}
+
+.breakdown-row strong {
+  color: var(--color-text);
+}
+
+.breakdown-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.breakdown-total strong {
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+
+.estimator-note {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 860px) {
+  .dest-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .estimator-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-main {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dest-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}
