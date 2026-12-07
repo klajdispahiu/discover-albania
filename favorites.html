@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="View and manage your saved favorite destinations across Albania." />
+  <title>Saved Favorites | Discover Albania</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/planner.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="" width="36" height="36" />
+        <span>Discover Albania</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html" class="active" aria-current="page">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="page-hero page-hero-split">
+      <div>
+        <h1>Your Saved Destinations</h1>
+        <p>Keep track of the beaches, mountain valleys, and historic towns you want to visit in Albania.</p>
+      </div>
+      <div class="hero-actions">
+        <span id="favorites-count-badge" class="badge">0 saved</span>
+        <button type="button" id="clear-favorites-btn" class="btn btn-outline btn-sm" hidden>Clear All</button>
+      </div>
+    </section>
+
+    <!-- Empty State View -->
+    <section id="favorites-empty-state" class="card empty-state-card" hidden>
+      <img src="images/heart.svg" alt="" width="48" height="48" />
+      <h2>No Saved Destinations Yet</h2>
+      <p>You haven't bookmarked any Albanian destinations yet. Browse our curated catalog to save places for your upcoming trip.</p>
+      <a href="explore.html" class="btn btn-primary">Explore Destinations</a>
+    </section>
+
+    <!-- Saved Destinations Grid -->
+    <section id="favorites-grid" class="favorites-grid" aria-label="Saved destinations list" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Discover Albania. Plan smarter across the Albanian Riviera &amp; Alps.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/destinations-data.js"></script>
+  <script src="js/favorites.js"></script>
+</body>
+</html>
