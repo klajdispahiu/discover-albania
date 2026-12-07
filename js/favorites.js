@@ -5,7 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileNav();
 
-  const FAVORITES_KEY = "discoverAlbania_favorites";
+  const FAVORITES_KEY = "discoverAlbania_favorites_v1";
   const catalog = getDestinationsCatalog();
 
   const gridEl = document.getElementById("favorites-grid");

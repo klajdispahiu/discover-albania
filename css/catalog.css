@@ -373,3 +373,167 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   7. Explore Page Toolbar, Pills, Heart Toggle & Empty State
+   ========================================================= */
+.explore-main {
+  padding-top: 2rem;
+}
+
+.explore-header {
+  margin-bottom: 1.75rem;
+}
+
+.explore-header h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.explore-header p {
+  color: var(--color-text-muted);
+  max-width: 640px;
+}
+
+.filter-toolbar {
+  margin-bottom: 1.25rem;
+}
+
+.toolbar-top {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.search-field label,
+.sort-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.search-field input,
+.sort-field select {
+  width: 100%;
+  padding: 0.68rem 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.search-field input:focus,
+.sort-field select:focus {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-pill {
+  padding: 0.48rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* Favorite Heart Toggle Button on Cards */
+.fav-icon-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-text-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.fav-icon-btn:hover {
+  transform: scale(1.08);
+  color: var(--color-danger);
+}
+
+.fav-icon-btn.is-favorited {
+  color: var(--color-danger);
+  background-color: #FFFFFF;
+}
+
+.card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.empty-catalog-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.empty-catalog-state[hidden],
+.destinations-grid[hidden] {
+  display: none;
+}
+
+.empty-catalog-state h2 {
+  margin-bottom: 0.5rem;
+}
+
+.empty-catalog-state p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .toolbar-top {
+    grid-template-columns: 1fr;
+  }
+}

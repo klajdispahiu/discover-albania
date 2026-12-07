@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore 15+ destinations across Albania — filter by beaches, mountains, historic cities, or adventure, and sort by price or rating." />
+  <title>Explore Destinations | Discover Albania</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="" width="36" height="36" onerror="this.style.display='none'" />
+        <span>Discover Albania</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html" class="active" aria-current="page">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container explore-main">
+    <section class="explore-header" aria-labelledby="explore-title">
+      <span class="hero-eyebrow">15+ Curated Stops</span>
+      <h1 id="explore-title">Explore Albanian Destinations</h1>
+      <p>Search by destination or region, filter by travel style, save your favorites, or send stops straight to your Trip Planner.</p>
+    </section>
+
+    <!-- Search, Category Filter & Sort Toolbar -->
+    <section class="card filter-toolbar" aria-label="Filter and sort destinations">
+      <div class="toolbar-top">
+        <div class="search-field">
+          <label for="destination-search">Search Destination or Region</label>
+          <input
+            type="search"
+            id="destination-search"
+            placeholder="e.g., Ksamil, Theth, Riviera, Shkodër..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="sort-field">
+          <label for="destination-sort">Sort By</label>
+          <select id="destination-sort">
+            <option value="featured">Recommended</option>
+            <option value="price-asc">Price: Low to High (€)</option>
+            <option value="price-desc">Price: High to Low (€)</option>
+            <option value="rating-desc">Highest Rated (★)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-pills" role="group" aria-label="Filter by category">
+        <button type="button" class="filter-pill is-active" data-category="All" aria-pressed="true">All Destinations</button>
+        <button type="button" class="filter-pill" data-category="Beaches" aria-pressed="false">Beaches</button>
+        <button type="button" class="filter-pill" data-category="Mountains" aria-pressed="false">Mountains</button>
+        <button type="button" class="filter-pill" data-category="Historic Cities" aria-pressed="false">Historic Cities</button>
+        <button type="button" class="filter-pill" data-category="Adventure" aria-pressed="false">Adventure</button>
+      </div>
+    </section>
+
+    <!-- Results Status Bar -->
+    <div class="results-bar">
+      <p id="results-count" aria-live="polite">Showing 15 destinations</p>
+      <button type="button" id="reset-filters-btn" class="btn btn-outline btn-sm" hidden>Reset Filters</button>
+    </div>
+
+    <!-- Empty State -->
+    <section id="explore-empty-state" class="card empty-catalog-state" hidden>
+      <h2>No matching destinations found</h2>
+      <p>Try clearing your search term or switching back to all categories.</p>
+      <button type="button" id="empty-reset-btn" class="btn btn-primary">Show All Destinations</button>
+    </section>
+
+    <!-- Dynamic Destinations Grid -->
+    <section id="explore-destinations-grid" class="destinations-grid" aria-label="Destinations list"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Discover Albania. Plan smarter across the Albanian Riviera &amp; Alps.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="planner.html">Trip Planner</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+        <a href="https://blog.discover-albania.example.com" target="_blank" rel="noopener noreferrer">Travel Blog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/destinations-data.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>
