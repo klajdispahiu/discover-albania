@@ -38,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const summaryGrandTotal = document.getElementById("summary-grand-total");
   const summaryRemaining = document.getElementById("summary-remaining");
 
-  // Populate Destination Dropdown
   function populateDestinations() {
     destinationSelect.innerHTML = '<option value="">-- Select a destination --</option>';
     catalog.forEach((dest) => {
@@ -50,7 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Sync Inputs from State
   function syncInputsFromState() {
     arrivalInput.value = manager.state.arrivalDate;
     departureInput.value = manager.state.departureDate;
@@ -59,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
     transportInput.value = manager.state.transportCost;
   }
 
-  // Render Optional Activities Checkboxes for Selected Destination
   function renderActivitiesForDestination(destinationId) {
     const dest = catalog.find((d) => String(d.id) === String(destinationId));
     const activities = dest && Array.isArray(dest.activities) ? dest.activities : [];
@@ -107,7 +104,6 @@ document.addEventListener("DOMContentLoaded", () => {
     activitiesFieldset.hidden = false;
   }
 
-  // Show / Hide Validation Banner
   function showError(msg) {
     errorText.textContent = msg;
     errorBanner.hidden = false;
@@ -118,7 +114,6 @@ document.addEventListener("DOMContentLoaded", () => {
     errorBanner.hidden = true;
   }
 
-  // Render Itinerary List
   function renderItinerary() {
     const items = manager.state.itinerary;
     const nights = manager.getNights();
@@ -183,7 +178,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Render Live Budget Summary
   function renderSummary() {
     const summary = manager.getSummary();
 
@@ -216,7 +210,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSummary();
   }
 
-  // Handle Trip Settings Input Changes
   function handleSettingsChange() {
     const dateValidation = manager.validateDates(arrivalInput.value, departureInput.value);
     if (!dateValidation.valid) {
@@ -241,13 +234,11 @@ document.addEventListener("DOMContentLoaded", () => {
     input.addEventListener("change", handleSettingsChange);
   });
 
-  // Destination Select Change
   destinationSelect.addEventListener("change", () => {
     clearError();
     renderActivitiesForDestination(destinationSelect.value);
   });
 
-  // Add Destination Form Submit
   addDestinationForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -287,7 +278,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAll();
   });
 
-  // Reset Trip
   resetBtn.addEventListener("click", () => {
     clearError();
     manager.resetTrip();
@@ -297,22 +287,57 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAll();
   });
 
-  // Support deep-link query param ?add=<destinationId> from Favorites or Explore
-  function handleIncomingQueryParam() {
+  // Support deep-link query params (?add=, ?nights=, ?travelers=, ?activities=)
+  function handleIncomingQueryParams() {
     const params = new URLSearchParams(window.location.search);
     const addId = params.get("add");
-    if (!addId) return;
+    const nightsParam = parseInt(params.get("nights"), 10);
+    const travelersParam = parseInt(params.get("travelers"), 10);
+    const activitiesParam = params.get("activities");
 
-    const dest = catalog.find((d) => String(d.id) === String(addId));
-    if (dest) {
-      manager.addDestination(dest, []);
-      window.history.replaceState({}, "", "planner.html");
+    if (!addId && Number.isNaN(nightsParam) && Number.isNaN(travelersParam)) return;
+
+    const updates = {};
+    if (!Number.isNaN(travelersParam) && travelersParam >= 1) {
+      updates.travelers = travelersParam;
     }
+    if (!Number.isNaN(nightsParam) && nightsParam >= 1 && manager.state.arrivalDate) {
+      const start = new Date(`${manager.state.arrivalDate}T00:00:00`);
+      if (!Number.isNaN(start.getTime())) {
+        const end = new Date(start);
+        end.setDate(start.getDate() + nightsParam);
+        updates.departureDate = manager.formatDateInput(end);
+      }
+    }
+    if (Object.keys(updates).length > 0) {
+      manager.updateSettings(updates);
+      syncInputsFromState();
+    }
+
+    if (addId) {
+      const dest = catalog.find((d) => String(d.id) === String(addId));
+      if (dest) {
+        let selectedActivities = [];
+        if (activitiesParam && Array.isArray(dest.activities)) {
+          const wantedIds = activitiesParam.split(",").map((s) => s.trim());
+          selectedActivities = dest.activities
+            .filter((act, idx) => wantedIds.includes(String(act.id || `${dest.id}-act-${idx}`)))
+            .map((act, idx) => ({
+              id: act.id || `${dest.id}-act-${idx}`,
+              name: act.name || act.title || "Activity",
+              price: Number(act.price ?? act.cost ?? 0)
+            }));
+        }
+        manager.addDestination(dest, selectedActivities);
+      }
+    }
+
+    window.history.replaceState({}, "", "planner.html");
   }
 
   populateDestinations();
   syncInputsFromState();
-  handleIncomingQueryParam();
+  handleIncomingQueryParams();
   renderAll();
 });
 
