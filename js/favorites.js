@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMobileNav();
 
   const FAVORITES_KEY = "discoverAlbania_favorites_v1";
+  const LEGACY_KEY = "discoverAlbania_favorites";
   const catalog = getDestinationsCatalog();
 
   const gridEl = document.getElementById("favorites-grid");
@@ -15,10 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getFavoriteIds() {
     try {
-      const raw = localStorage.getItem(FAVORITES_KEY);
+      const raw = localStorage.getItem(FAVORITES_KEY) || localStorage.getItem(LEGACY_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed.map(String) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item) => (typeof item === "object" && item !== null ? String(item.id) : String(item)));
     } catch (err) {
       console.warn("Failed to read favorites from localStorage:", err);
       return [];
